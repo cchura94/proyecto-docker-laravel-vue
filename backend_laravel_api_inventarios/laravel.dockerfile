@@ -39,7 +39,7 @@ RUN chown -R www-data:www-data \
     /var/www/html/storage \
     /var/www/html/bootstrap/cache
 
-EXPOSE 8000
+EXPOSE 9000
 
 CMD ["php-fpm"]
 # CMD [ "php", "artisan", "serve", "--host=0.0.0.0", "--port=8000" ]
