@@ -1,0 +1,36 @@
+services:
+
+  backend_laravel:
+    container_name: backend_laravel
+    build:
+      context: ./
+      dockerfile: laravel.dockerfile
+    image: backend_laravel
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8000:8000"
+    networks:
+      - lan2_network
+  
+  frontend_vue:
+    container_name: frontend_vue
+    depends_on:
+      - backend_laravel
+    build:
+      context: ../frontend_vue_proyecto_inventarios
+      dockerfile: vue.dockerfile
+    volumes:
+      - ../frontend_vue_proyecto_inventarios:/app:cached
+    expose:
+      - "80"
+    restart: always
+    ports:
+      - "3000:3000"
+    networks:
+      - lan2_network
+
+networks:
+  lan2_network:
