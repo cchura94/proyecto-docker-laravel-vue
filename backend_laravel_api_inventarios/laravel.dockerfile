@@ -30,7 +30,7 @@ COPY --from=composer:latest /usr/bin/composer /usr/local/bin/composer
 COPY composer.lock composer.json ./
 
 # Instalar dependencias de PHP
-RUN composer install --no-interaction --prefer-dist --optimize-autoloader
+# RUN composer install --no-interaction --prefer-dist --optimize-autoloader
 
 COPY . .
 
