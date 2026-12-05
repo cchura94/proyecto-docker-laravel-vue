@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-export const BASE_URL= "http://backend_laravel:8000";
+export const BASE_URL= "http://54.237.230.90:8000";
 // export const BASE_URL= "https://apiback.blumbit.net";
 // admin@mail.com
 // admin54321
